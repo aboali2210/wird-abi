@@ -44,16 +44,16 @@ VIEWS.wird = function () {
 /* ---------- المصحف ---------- */
 VIEWS.mushaf = function () {
   $('#view').innerHTML = `<div class="mp" id="mp"><p class="muted" style="text-align:center;padding:40px">جاري التحميل…</p></div>
-  <div class="mn"><button class="btn sm ghost" id="pv">‹ السابقة</button>
+  <div class="mn"><button class="btn sm ghost" id="nx">التالية ›</button>
   <span class="row"><span class="muted">صفحة</span><input id="pi" type="number" min="1" max="604"></span>
-  <button class="btn sm ghost" id="nx">التالية ›</button></div>`;
+  <button class="btn sm ghost" id="pv">‹ السابقة</button></div>`;
   $('#pv').onclick = () => showPage(S.page - 1); $('#nx').onclick = () => showPage(S.page + 1);
   $('#pi').onchange = e => showPage(+e.target.value || 1);
   document.body.classList.add('reader'); document.body.classList.remove('chrome');
   const mp = $('#mp'); let x0 = null, y0 = null;
   mp.addEventListener('click', () => document.body.classList.toggle('chrome'));
   mp.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
-  mp.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) showPage(S.page + (dx > 0 ? -1 : 1)); });
+  mp.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) showPage(S.page + (dx > 0 ? 1 : -1)); });
   loadData().then(() => showPage(S.page)).catch(() => { mp.innerHTML = '<p class="muted" style="text-align:center;padding:40px">تعذّر تحميل المصحف</p>'; });
 };
 const loadedFonts = {};
